@@ -174,4 +174,3 @@ Generated from the built sitemap after the SEO audit. Canonical sitemap entries:
 - Standalone legacy blog posts remain outside the sitemap; source-ranked commercial article routes are included.
 - Search Console currently shows 22 not indexed URLs: 17 crawled but not indexed, 2 redirects, and 3 alternate canonical URLs.
 - Ahrefs cannot expose a target audit until `topiptvuk.co` is verified; Semrush currently has no populated keyword/traffic dataset for the domain.
-
