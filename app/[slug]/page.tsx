@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: fullTitle,
       description: c.metaDescription,
       type: "website",
-      url: path,
+      url: absoluteUrl(path),
     },
     twitter: {
       card: "summary_large_image",

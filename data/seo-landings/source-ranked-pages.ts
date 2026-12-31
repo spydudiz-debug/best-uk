@@ -189,7 +189,7 @@ export const SOURCE_RANKED_PAGES: SourceRankedPage[] = [
     title: "Choosing an IPTV App for Android TV",
     description: "Discover IPTV apps for Android TV, including IPTV Smarters, TiviMate and XCIPTV, and learn which players suit Android TV boxes and smart TVs.",
     cluster: "apps",
-    related: [apps, player, { href: "/iptv-for-firestick", label: "IPTV for Firestick" }],
+    related: [apps, player, { href: "/iptv-for-firestick-uk", label: "IPTV for Firestick UK" }],
     article: true,
   },
   {

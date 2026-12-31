@@ -7,7 +7,7 @@ import { absoluteUrl, getSiteUrl } from "@/lib/site-origin";
 
 /**
  * Dynamic sitemap for Google Search Console.
- * - Blog routes are EXCLUDED (per project SEO rules).
+ * - Legacy standalone blog posts stay excluded; source-ranked commercial article routes are included.
  * - New keyword landings auto-appear via registry slugs.
  * - Priorities: home 1.0, main service + reseller 0.9, location 0.8, other 0.7
  */
