@@ -14,13 +14,13 @@ export default function GlobalJsonLd() {
       {
         "@type": "Organization",
         "@id": orgId,
-        name: "ScopMedia",
+        name: "VWatch",
         url: base,
       },
       {
         "@type": "WebSite",
         "@id": webId,
-        name: "ScopMedia",
+        name: "VWatch",
         url: base,
         inLanguage: "en-GB",
         publisher: { "@id": orgId },

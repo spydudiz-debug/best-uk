@@ -40,7 +40,7 @@ export default function Testimonials() {
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Trusted by 10,000+ ScopMedia subscribers
+            Trusted by 10,000+ VWatch subscribers
           </h2>
           <p className="mt-4 text-body">
             Real households. Real devices. Results you can feel during primetime.

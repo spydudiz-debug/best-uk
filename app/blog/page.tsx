@@ -4,13 +4,13 @@ import BlogPostCard from "@/components/blog/BlogPostCard";
 import { BLOG_POSTS } from "@/data/blog-posts";
 
 export const metadata: Metadata = {
-  title: "Blog | ScopMedia — IPTV Guides & Streaming Tips",
+  title: "Blog | VWatch — IPTV Guides & Streaming Tips",
   description:
-    "Read ScopMedia guides on IPTV devices, subscriptions, setup, and streaming in 2026. Expert tips for Firestick, Smart TV, Android TV, and more.",
+    "Read VWatch guides on IPTV devices, subscriptions, setup, and streaming in 2026. Expert tips for Firestick, Smart TV, Android TV, and more.",
   openGraph: {
-    title: "Blog | ScopMedia — IPTV Guides & Streaming Tips",
+    title: "Blog | VWatch — IPTV Guides & Streaming Tips",
     description:
-      "Read ScopMedia guides on IPTV devices, subscriptions, setup, and streaming in 2026.",
+      "Read VWatch guides on IPTV devices, subscriptions, setup, and streaming in 2026.",
     type: "website",
   },
 };

@@ -6,7 +6,7 @@ export const SITE_META_TITLE_SUFFIX =
   "Best IPTV Provider UK 2026 - IPTV Reseller or IPTV Trial Now" as const;
 
 /** Home page (`/`) — matches Hero brand emphasis; not a slug-derived keyword. */
-export const HOME_PAGE_META_KEYWORD = "ScopMedia" as const;
+export const HOME_PAGE_META_KEYWORD = "VWatch" as const;
 
 /** Setup guide hub (`/setup-guide`) — matches page H1. */
 export const SETUP_GUIDE_HUB_KEYWORD = "IPTV Setup Guide" as const;

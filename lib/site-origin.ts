@@ -1,9 +1,9 @@
 /**
  * Canonical site origin for metadata, sitemap, and JSON-LD.
- * Set `NEXT_PUBLIC_SITE_URL` in production (e.g. https://scopmedia.com).
+ * Set `NEXT_PUBLIC_SITE_URL` in production (e.g. https://topiptvuk.co).
  */
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "https://scopmedia.com";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "https://topiptvuk.co";
   const noTrail = raw.replace(/\/+$/, "");
   if (noTrail.startsWith("http://") || noTrail.startsWith("https://")) {
     return noTrail;

@@ -3,8 +3,8 @@ export type HomeFaqItem = { q: string; a: string };
 
 export const HOME_PAGE_FAQS: HomeFaqItem[] = [
   {
-    q: "What makes ScopMedia a strong choice for streaming in 2026?",
-    a: "ScopMedia focuses on uptime, transparent multi-connection pricing, a deep channel and VOD catalogue, and responsive human support. Always validate performance with a short trial on your own network before committing long term.",
+    q: "What makes VWatch a strong choice for streaming in 2026?",
+    a: "VWatch focuses on uptime, transparent multi-connection pricing, a deep channel and VOD catalogue, and responsive human support. Always validate performance with a short trial on your own network before committing long term.",
   },
   {
     q: "Does live streaming ever buffer?",
@@ -12,7 +12,7 @@ export const HOME_PAGE_FAQS: HomeFaqItem[] = [
   },
   {
     q: "Which setup works best on Firestick?",
-    a: "Firestick works great with popular players like Smarters and TiviMate when configured correctly. ScopMedia provides Firestick-friendly setup guidance, compatible playlists or portals, and help tuning buffer and hardware decoding for smoother playback.",
+    a: "Firestick works great with popular players like Smarters and TiviMate when configured correctly. VWatch provides Firestick-friendly setup guidance, compatible playlists or portals, and help tuning buffer and hardware decoding for smoother playback.",
   },
   {
     q: "Do I need a VPN?",
@@ -20,10 +20,10 @@ export const HOME_PAGE_FAQS: HomeFaqItem[] = [
   },
   {
     q: "Can I stream on multiple TVs at once?",
-    a: "Yes, if your ScopMedia plan includes multiple connections. Each active stream typically consumes one connection. Households with parallel viewing should size their plan accordingly to avoid interruptions during peak hours.",
+    a: "Yes, if your VWatch plan includes multiple connections. Each active stream typically consumes one connection. Households with parallel viewing should size their plan accordingly to avoid interruptions during peak hours.",
   },
   {
     q: "How fast does activation happen?",
-    a: "Most ScopMedia subscriptions activate quickly after payment confirmation. You receive app-friendly credentials and setup instructions. If you need migration from another provider, support can usually assist with a clean handover.",
+    a: "Most VWatch subscriptions activate quickly after payment confirmation. You receive app-friendly credentials and setup instructions. If you need migration from another provider, support can usually assist with a clean handover.",
   },
 ];

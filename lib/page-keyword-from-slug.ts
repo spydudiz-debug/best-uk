@@ -21,7 +21,7 @@ const TOKEN_MAP: Record<string, string> = {
   windows: "Windows",
   xtream: "Xtream",
   xciptv: "XCIPTV",
-  scopmedia: "ScopMedia",
+  vwatch: "VWatch",
   tivimate: "TiviMate",
   smarters: "Smarters",
   firestick: "Firestick",

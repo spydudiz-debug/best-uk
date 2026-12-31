@@ -14,7 +14,7 @@ function wc(text: string): number {
 }
 
 function buildMeta(keyword: string, slug: string, cluster: LandingCluster): { title: string; description: string } {
-  const baseBrand = "ScopMedia";
+  const baseBrand = "VWatch";
   let title = `${keyword} — ${baseBrand} (2026)`;
   if (title.length > 62) {
     title = `${keyword} | ${baseBrand}`;
@@ -99,8 +99,8 @@ function faqItems(keyword: string, cluster: LandingCluster): LandingFAQItem[] {
       a: `Sometimes, depending on provider terms and network policies. Expect mobile data to be more variable than home fibre. Download provider guidance and test before you rely on it for important events.`,
     },
     {
-      q: `Where does ScopMedia fit if I want ${k}?`,
-      a: `ScopMedia focuses on clear plans, UK-friendly support, and straightforward setup. Use the trial to validate your devices, then choose a subscription that matches how many screens you truly use at once.`,
+      q: `Where does VWatch fit if I want ${k}?`,
+      a: `VWatch focuses on clear plans, UK-friendly support, and straightforward setup. Use the trial to validate your devices, then choose a subscription that matches how many screens you truly use at once.`,
     },
   ];
 

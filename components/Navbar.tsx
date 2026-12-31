@@ -3,14 +3,15 @@
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
-import ScopMediaLogo from "@/components/ScopMediaLogo";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import VWatchLogo from "@/components/VWatchLogo";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 
 const links = [
   { href: "/#home", label: "Home" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#platform", label: "Platform" },
-  { href: "/setup-guide", label: "Setup Guide" },
+  { href: "/setup", label: "Setup Guide" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -40,7 +41,7 @@ export default function Navbar() {
           className="text-white"
           onClick={() => setOpen(false)}
         >
-          <ScopMediaLogo iconSize={36} />
+          <VWatchLogo iconSize={36} />
         </Link>
 
         <ul className="hidden items-center gap-8 text-sm font-medium text-white/90 md:flex">
@@ -57,15 +58,15 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:block">
-          <motion.a
+          <OrderFormTrigger
             href={SITE_URLS.freeTrial}
-            {...externalTabProps}
+            planKey="trial"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             className="inline-flex items-center justify-center rounded-full bg-gradient-cta px-5 py-2.5 text-sm font-semibold text-[#020617] shadow-glow ring-1 ring-white/10"
           >
-            Start Free Trial
-          </motion.a>
+            Get IPTV Free Trial
+          </OrderFormTrigger>
         </div>
 
         <button
@@ -112,14 +113,14 @@ export default function Navbar() {
               </li>
             ))}
             <li>
-              <a
+              <OrderFormTrigger
                 href={SITE_URLS.freeTrial}
-                {...externalTabProps}
+                planKey="trial"
                 className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-gradient-cta py-3 text-center text-sm font-semibold text-[#020617] shadow-glow"
                 onClick={() => setOpen(false)}
               >
-                Start Free Trial
-              </a>
+                Get IPTV Free Trial
+              </OrderFormTrigger>
             </li>
           </ul>
         </motion.div>

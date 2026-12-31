@@ -44,7 +44,7 @@ const features = [
     ),
   },
   {
-    title: "Trusted ScopMedia partner since 2022",
+    title: "Trusted VWatch partner since 2022",
     desc: "Transparent plans, responsive support, and a subscriber-first approach you can rely on.",
     iconWrap: "bg-emerald-500/15 text-emerald-400 ring-emerald-500/25",
     icon: (
@@ -67,7 +67,7 @@ export default function Features() {
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Everything you expect from a premium ScopMedia experience
+            Everything you expect from a premium VWatch experience
           </h2>
           <p className="mt-4 text-body">
             Performance, content depth, and support — engineered for real-world streaming.

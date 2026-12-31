@@ -2,7 +2,9 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
+import type { OrderPlanKey } from "@/components/order-form/OrderFormProvider";
 
 type Tier = "standard" | "premium";
 
@@ -14,18 +16,21 @@ const TIER_LABELS: Record<Tier, string> = {
 const basePlans = [
   {
     id: "1m",
+    planKey: "monthly" as const,
     label: "1 Month",
     months: 1,
     price: 11.99,
   },
   {
     id: "3m",
+    planKey: "quarterly" as const,
     label: "3 Months",
     months: 3,
     price: 24.99,
   },
   {
     id: "6m",
+    planKey: "six-month" as const,
     label: "6 Months",
     months: 6,
     price: 39.99,
@@ -33,6 +38,7 @@ const basePlans = [
   },
   {
     id: "12m",
+    planKey: "annual" as const,
     label: "12 Months",
     months: 12,
     price: 59.99,
@@ -58,6 +64,7 @@ const resellerCreditRules = [
 
 type ResellerPlan = {
   id: string;
+  planKey: OrderPlanKey;
   title: string;
   price: number;
   lines: string[];
@@ -67,6 +74,7 @@ type ResellerPlan = {
 const resellerPlans: ResellerPlan[] = [
   {
     id: "basic",
+    planKey: "reseller-basic" as const,
     title: "Basic",
     price: 100,
     lines: [
@@ -78,6 +86,7 @@ const resellerPlans: ResellerPlan[] = [
   },
   {
     id: "premium",
+    planKey: "reseller-premium" as const,
     title: "Premium",
     price: 200,
     highlighted: true,
@@ -89,6 +98,7 @@ const resellerPlans: ResellerPlan[] = [
   },
   {
     id: "gold",
+    planKey: "reseller-gold" as const,
     title: "Gold",
     price: 300,
     lines: [
@@ -103,22 +113,22 @@ function formatMoney(n: number) {
   return n.toFixed(2);
 }
 
-function OrderNowLink({ variant }: { variant: "subscription" | "reseller" }) {
+function OrderNowLink({ variant, planKey }: { variant: "subscription" | "reseller"; planKey: OrderPlanKey }) {
   const href =
     variant === "subscription"
       ? SITE_URLS.iptvSubscriptions
       : SITE_URLS.resellerPackages;
 
   return (
-    <motion.a
+    <OrderFormTrigger
       href={href}
-      {...externalTabProps}
+      planKey={planKey}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className="inline-flex h-11 w-full max-w-[240px] items-center justify-center rounded-full bg-gradient-to-r from-accent-cyan to-sky-600 px-6 text-sm font-semibold text-[#020617] shadow-glow-sm ring-1 ring-white/10 sm:max-w-[260px] sm:px-8"
     >
-      Order Now
-    </motion.a>
+      {variant === "subscription" ? "Get IPTV Subscription" : "Get IPTV Reseller Package"}
+    </OrderFormTrigger>
   );
 }
 
@@ -145,11 +155,11 @@ export default function Pricing() {
           className="mx-auto max-w-3xl text-center"
         >
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.5rem]">
-            ScopMedia Plans &amp; Pricing
+            VWatch Plans &amp; Pricing
           </h2>
           <p className="mt-4 text-base text-body sm:text-lg">
             Choose IPTV Subscription for everyday streaming, or IPTV Reseller for
-            credit packs and priority support with ScopMedia.
+            credit packs and priority support with VWatch.
           </p>
         </motion.div>
 
@@ -238,7 +248,7 @@ export default function Pricing() {
                     </ul>
 
                     <div className="mt-8 flex w-full justify-center">
-                      <OrderNowLink variant="subscription" />
+                      <OrderNowLink variant="subscription" planKey={plan.planKey} />
                     </div>
                   </motion.article>
                 );
@@ -306,7 +316,7 @@ export default function Pricing() {
                     </ul>
 
                     <div className="mt-8 flex w-full justify-center">
-                      <OrderNowLink variant="reseller" />
+                        <OrderNowLink variant="reseller" planKey={plan.planKey} />
                     </div>
                   </motion.article>
                 ))}

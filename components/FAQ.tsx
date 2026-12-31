@@ -22,7 +22,7 @@ export default function FAQ() {
         </motion.h2>
         <p className="mx-auto mt-4 max-w-2xl text-center text-body">
           Straight answers about performance, devices, VPNs, and what to expect from
-          ScopMedia.
+          VWatch.
         </p>
 
         <div className="mt-12 flex flex-col gap-3">

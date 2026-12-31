@@ -112,7 +112,7 @@ const RAW: Row[] = [
   { keyword: "IPTV Setup Guide UK", cluster: "edu" },
   { keyword: "Best IPTV for UK Users", cluster: "uk_commercial" },
   { keyword: "IPTV UK 2026", cluster: "uk_commercial" },
-  { keyword: "ScopMedia IPTV", cluster: "brand" },
+  { keyword: "VWatch IPTV", cluster: "brand" },
 ];
 
 function dedupeBySlug(rows: Row[]): LandingDefinition[] {

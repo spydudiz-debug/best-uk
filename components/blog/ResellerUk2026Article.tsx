@@ -14,29 +14,30 @@ import {
   RESELLER_BLOG_INLINE_STREAMING,
   RESELLER_BLOG_INLINE_UK_SERVICE,
 } from "@/lib/reseller-blog-images";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 
 function CtaReseller({ label, className = "" }: { label: string; className?: string }) {
   return (
-    <a
+    <OrderFormTrigger
       href={SITE_URLS.resellerPackages}
-      {...externalTabProps}
+      planKey="reseller-basic"
       className={`inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-cta px-8 py-3.5 text-sm font-semibold text-[#020617] shadow-glow ring-1 ring-white/10 transition hover:brightness-110 ${className}`}
     >
       {label}
-    </a>
+    </OrderFormTrigger>
   );
 }
 
 function CtaTrial({ label, className = "" }: { label: string; className?: string }) {
   return (
-    <a
+    <OrderFormTrigger
       href={SITE_URLS.freeTrial}
-      {...externalTabProps}
+      planKey="trial"
       className={`inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/20 bg-white/[0.06] px-8 py-3.5 text-sm font-semibold text-white transition hover:border-accent-cyan/40 hover:bg-white/[0.09] ${className}`}
     >
       {label}
-    </a>
+    </OrderFormTrigger>
   );
 }
 
@@ -99,7 +100,7 @@ export default function ResellerUk2026Article() {
           <strong className="text-white/95">IPTV reseller panel buy</strong>, they are comparing{" "}
           <strong className="text-white/95">IPTV reseller subscription price</strong>, panel ease, and
           whether the <strong className="text-white/95">IPTV reseller server UK</strong> route can
-          handle peak football nights. ScopMedia-style infrastructure — UK-oriented delivery, quick
+          handle peak football nights. VWatch-style infrastructure — UK-oriented delivery, quick
           activation, and a panel that does not feel like a science project — is what separates a
           hobby from a business you can repeat month after month.
         </p>
@@ -209,9 +210,9 @@ export default function ResellerUk2026Article() {
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <CtaReseller label="Buy Reseller Package" />
+          <CtaReseller label="Get IPTV Reseller Package" />
           <span className="text-xs text-body-muted">
-            Opens ScopMedia reseller store — compare before you commit.
+            Opens VWatch reseller store — compare before you commit.
           </span>
         </div>
       </section>
@@ -296,7 +297,7 @@ export default function ResellerUk2026Article() {
           a clean offer — momentum beats another week of research tabs.
         </p>
         <div className="mt-8 flex justify-center">
-          <CtaReseller label="Buy IPTV reseller panel now" />
+          <CtaReseller label="Get IPTV Reseller Panel UK" />
         </div>
       </section>
 
@@ -419,14 +420,14 @@ export default function ResellerUk2026Article() {
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-body">
           <strong className="text-white/95">Contact us for reseller account</strong> questions through
-          official ScopMedia channels after you review packages — bring your target retail price and we
+          official VWatch channels after you review packages — bring your target retail price and we
           can help sanity-check credit usage. When you are ready,{" "}
           <strong className="text-white/95">buy IPTV reseller panel now</strong> or trial the viewer
           experience first.
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <CtaReseller label="Buy Now" />
-          <CtaTrial label="Get Free Trial" />
+          <CtaReseller label="Get IPTV Reseller Package" />
+          <CtaTrial label="Get IPTV Free Trial" />
         </div>
       </section>
 

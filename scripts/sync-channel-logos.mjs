@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const outDir = path.join(root, "public", "logos");
 
-const UA = "ScopMediaLogoSync/1.0 (+https://github.com/spydudiz-debug/best-uk)";
+const UA = "VWatchLogoSync/1.0 (+https://github.com/spydudiz-debug/best-uk)";
 
 /** @type {{ dest: string; url: string }[]} */
 const downloads = [

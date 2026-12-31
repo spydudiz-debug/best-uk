@@ -29,7 +29,7 @@ export default function DeviceSupport() {
           <p className="mt-4 text-base text-body sm:text-lg">
             Complete IPTV setup guides for Firestick, Smart TV, Android TV box,
             Windows, and Formuler. Learn how to install IPTV apps, use Xtream Codes
-            or M3U URLs, and start streaming with ScopMedia.
+            or M3U URLs, and start streaming with VWatch.
           </p>
         </motion.div>
 

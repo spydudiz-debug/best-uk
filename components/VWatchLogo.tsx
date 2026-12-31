@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-type ScopMediaLogoProps = {
+type VWatchLogoProps = {
   className?: string;
   /** Full wordmark next to icon */
   showText?: boolean;
@@ -10,24 +10,22 @@ type ScopMediaLogoProps = {
   iconSize?: number;
 };
 
-/**
- * ScopMedia brand mark: play + signal waves inside a rounded tile, cyan → purple gradient with soft glow.
- */
-export default function ScopMediaLogo({
+/** VWatch brand mark: play + signal waves inside a rounded tile, cyan → purple gradient with soft glow. */
+export default function VWatchLogo({
   className = "",
   showText = true,
   iconSize = 40,
-}: ScopMediaLogoProps) {
+}: VWatchLogoProps) {
   const uid = useId();
-  const gradId = `scopmedia-grad-${uid}`;
-  const filterId = `scopmedia-glow-${uid}`;
+  const gradId = `vwatch-grad-${uid}`;
+  const filterId = `vwatch-glow-${uid}`;
   const h = iconSize;
   const w = iconSize;
 
   return (
     <span
       className={`inline-flex items-center gap-2.5 ${className}`}
-      aria-label="ScopMedia"
+      aria-label="VWatch"
     >
       <svg
         width={w}
@@ -101,7 +99,7 @@ export default function ScopMediaLogo({
       </svg>
       {showText && (
         <span className="text-[15px] font-semibold tracking-tight text-white sm:text-base">
-          ScopMedia
+          VWatch
         </span>
       )}
     </span>

@@ -1,37 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import ScopMediaLogo from "@/components/ScopMediaLogo";
+import VWatchLogo from "@/components/VWatchLogo";
 import PaymentMethodsBar from "@/components/PaymentMethodsBar";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 
 const subscriptions = [
-  { label: "1 Month Plan", href: SITE_URLS.iptvSubscriptions },
-  { label: "3 Month Plan", href: SITE_URLS.iptvSubscriptions },
-  { label: "6 Month Plan", href: SITE_URLS.iptvSubscriptions },
-  { label: "12 Month Plan", href: SITE_URLS.iptvSubscriptions },
+  { label: "1 Month IPTV Subscription", href: SITE_URLS.iptvSubscriptions, planKey: "monthly" as const },
+  { label: "3 Month IPTV Subscription", href: SITE_URLS.iptvSubscriptions, planKey: "quarterly" as const },
+  { label: "6 Month IPTV Subscription", href: SITE_URLS.iptvSubscriptions, planKey: "six-month" as const },
+  { label: "12 Month IPTV Subscription", href: SITE_URLS.iptvSubscriptions, planKey: "annual" as const },
 ];
 
 const quick = [
   { label: "Home", href: "/#home" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Platform", href: "/#platform" },
-  { label: "Setup Guide", href: "/setup-guide" },
+  { label: "Setup Guide", href: "/setup" },
   { label: "Blog", href: "/blog" },
 ];
 
 /** Internal SEO topic landings + reseller store (external). */
 const topicLinks: { label: string; href: string; external?: boolean }[] = [
   { label: "UK IPTV", href: "/uk-iptv" },
-  { label: "IPTV subscription", href: "/iptv-subscription" },
-  { label: "IPTV Reseller UK", href: "/iptv-reseller-uk" },
-  { label: "IPTV trial & free info", href: "/iptv-trial" },
+  { label: "Get IPTV Subscription UK", href: "/iptv-subscription-uk-plans" },
+  { label: "Best IPTV UK", href: "/top-iptv-services-uk" },
+  { label: "Get Sports IPTV UK", href: "/sports-iptv-subscription" },
+  { label: "IPTV Reseller UK", href: "/reseller" },
+  { label: "Get IPTV Free Trial UK", href: "/iptv-free-trial-uk" },
   { label: "IPTV reseller packages", href: SITE_URLS.resellerPackages, external: true },
 ];
 
 const support = [
-  { label: "Contact", href: "mailto:support@scopmedia.com" },
+  { label: "Contact", href: "mailto:support@vwatch.live" },
   { label: "WhatsApp", href: "https://wa.me/447000000000" },
   { label: "Status", href: "/#home" },
 ];
@@ -43,10 +45,10 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div>
             <Link href="/#home" className="inline-block text-white">
-              <ScopMediaLogo iconSize={40} />
+              <VWatchLogo iconSize={40} />
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-body">
-              ScopMedia is a leading IPTV service providing high-quality streaming,
+              VWatch is a leading IPTV service providing high-quality streaming,
               live channels, and on-demand content worldwide.
             </p>
           </div>
@@ -58,13 +60,13 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-body">
               {subscriptions.map((s) => (
                 <li key={s.label}>
-                  <a
+                  <OrderFormTrigger
                     href={s.href}
-                    {...externalTabProps}
+                    planKey={s.planKey}
                     className="transition hover:text-accent-cyan"
                   >
                     {s.label}
-                  </a>
+                  </OrderFormTrigger>
                 </li>
               ))}
             </ul>
@@ -93,13 +95,13 @@ export default function Footer() {
               {topicLinks.map((t) => (
                 <li key={t.label}>
                   {t.external ? (
-                    <a
+                    <OrderFormTrigger
                       href={t.href}
-                      {...externalTabProps}
+                      planKey="reseller-basic"
                       className="transition hover:text-accent-cyan"
                     >
                       {t.label}
-                    </a>
+                    </OrderFormTrigger>
                   ) : (
                     <Link href={t.href} className="transition hover:text-accent-cyan">
                       {t.label}
@@ -128,22 +130,22 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <motion.a
+            <OrderFormTrigger
               href={SITE_URLS.freeTrial}
-              {...externalTabProps}
+              planKey="trial"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-gradient-cta py-3 text-sm font-semibold text-[#020617] shadow-glow sm:w-auto sm:px-6"
             >
-              Start Free Trial
-            </motion.a>
+              Get IPTV Free Trial
+            </OrderFormTrigger>
           </div>
         </div>
 
         <PaymentMethodsBar />
 
         <div className="mt-8 flex flex-col items-center justify-between gap-4 text-xs text-body-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} ScopMedia. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} VWatch. All rights reserved.</p>
           <div className="flex items-center gap-3">
             <span className="rounded-full border border-border-subtle bg-white/[0.03] px-2 py-0.5 text-[10px] font-mono text-body-muted">
               v2.0

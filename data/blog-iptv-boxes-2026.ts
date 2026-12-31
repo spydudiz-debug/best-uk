@@ -168,7 +168,7 @@ export const IPTV_BOXES_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is IPTV legal?",
-    a: "IPTV is a technology for delivering TV over the internet. Legality depends on the provider and the rights they hold for the content you access. Choose licensed services and follow local regulations; ScopMedia is positioned as a legitimate subscription path when you pair compliant hardware with authorised access.",
+    a: "IPTV is a technology for delivering TV over the internet. Legality depends on the provider and the rights they hold for the content you access. Choose licensed services and follow local regulations; VWatch is positioned as a legitimate subscription path when you pair compliant hardware with authorised access.",
   },
   {
     q: "Do IPTV boxes need a subscription?",

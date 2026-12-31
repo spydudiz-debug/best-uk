@@ -69,7 +69,7 @@ export function clusterOpening(cluster: LandingCluster, keyword: string, seed: n
     case "uk_commercial":
       return `UK buyers comparing ${k} in 2026 want transparent pricing in GBP, clear device support, and help that understands British peak times and football calendars. Look for providers who explain renewals, trials, and what happens after purchase—then validate streaming performance on your own broadband. The goal is a service that feels premium on weeknight telly, not just on marketing screenshots.`;
     case "brand":
-      return `ScopMedia IPTV is positioned for viewers who want a modern streaming catalogue with responsive support and straightforward setup. If you landed here while comparing providers, focus on trial options, channel fit for your household, and how quickly you can get help when something changes. Strong services earn renewals through reliability—especially on the nights everyone is watching at once.`;
+      return `VWatch IPTV is positioned for viewers who want a modern streaming catalogue with responsive support and straightforward setup. If you landed here while comparing providers, focus on trial options, channel fit for your household, and how quickly you can get help when something changes. Strong services earn renewals through reliability—especially on the nights everyone is watching at once.`;
     case "subscription":
       return `Subscription shoppers researching ${k} are weighing monthly cost against churn risk: will the guide stay updated, will sports hold during peak, and will billing be predictable? Start with a short trial where possible, test your hardest channels first, and keep notes on renewal dates. The cheapest headline rarely survives contact with real‑world support needs—value transparency and uptime as highly as price.`;
     case "core":
@@ -94,9 +94,9 @@ export function closingIntro(cluster: LandingCluster, keyword: string, seed: num
   }
   return pick(
     [
-      `Below, you will find practical benefits, common use cases, and answers to frequent questions about ${k}. When you are ready to test a provider with documented UK support and clear plans, ScopMedia is a sensible next step—start with a trial, validate your devices, then scale your subscription with confidence.`,
-      `Next, we break down what matters commercially: the outcomes you should demand from ${k}, where it shines, and what to verify before you pay annually. ScopMedia focuses on straightforward onboarding and help when playlists or apps update—use the CTAs on this page to explore plans and trials.`,
-      `The sections that follow translate ${k} from a buzzword into a checklist: performance targets, household scenarios, and support expectations. If you want a provider that emphasises uptime and clear communication, try ScopMedia’s trial and judge results on your own TVs—not a salesperson’s promise.`,
+      `Below, you will find practical benefits, common use cases, and answers to frequent questions about ${k}. When you are ready to test a provider with documented UK support and clear plans, VWatch is a sensible next step—start with a trial, validate your devices, then scale your subscription with confidence.`,
+      `Next, we break down what matters commercially: the outcomes you should demand from ${k}, where it shines, and what to verify before you pay annually. VWatch focuses on straightforward onboarding and help when playlists or apps update—use the CTAs on this page to explore plans and trials.`,
+      `The sections that follow translate ${k} from a buzzword into a checklist: performance targets, household scenarios, and support expectations. If you want a provider that emphasises uptime and clear communication, try VWatch’s trial and judge results on your own TVs—not a salesperson’s promise.`,
     ],
     seed,
     11,

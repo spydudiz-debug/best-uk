@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 
-const HERO_BADGE_TEXT = "Premium IPTV Reseller With ScopMedia 2026";
+const HERO_BADGE_TEXT = "Premium IPTV Reseller With VWatch 2026";
 
 const stats = [
   { value: "20,000+", label: "Channels" },
@@ -41,7 +42,7 @@ export default function Hero() {
             className="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
           >
             <span className="bg-gradient-cyan-purple bg-clip-text text-transparent">
-              ScopMedia
+              VWatch
             </span>{" "}
             <span className="text-white">| Best IPTV Subscription in 2026</span>
           </motion.h1>
@@ -52,7 +53,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.12 }}
             className="mt-5 max-w-xl text-base leading-relaxed text-body sm:text-lg"
           >
-            Premium IPTV Streaming Experience by ScopMedia. Stream live channels
+            Premium IPTV Streaming Experience by VWatch. Stream live channels
             worldwide in crystal-clear HD and 4K — built for reliability, with sports,
             movies, and on-demand libraries plus instant activation and responsive
             support when you need it.
@@ -80,24 +81,24 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.24 }}
             className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
           >
-            <motion.a
+            <OrderFormTrigger
               href={SITE_URLS.freeTrial}
-              {...externalTabProps}
+              planKey="trial"
               whileHover={{ scale: 1.02, boxShadow: "0 0 48px rgba(0,229,255,0.35)" }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full bg-gradient-cta px-8 text-sm font-semibold text-[#020617] shadow-glow ring-1 ring-white/10 sm:px-10"
             >
-              Start Free Trial
-            </motion.a>
-            <motion.a
+              Get IPTV Free Trial
+            </OrderFormTrigger>
+            <OrderFormTrigger
               href={SITE_URLS.iptvSubscriptions}
-              {...externalTabProps}
+              planKey="annual"
               whileHover={{ scale: 1.02, borderColor: "rgba(255,255,255,0.2)" }}
               whileTap={{ scale: 0.98 }}
               className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full border border-border-subtle bg-white/[0.03] px-8 text-sm font-semibold text-white backdrop-blur-sm sm:px-10"
             >
-              View Plans
-            </motion.a>
+              Get IPTV Subscription
+            </OrderFormTrigger>
           </motion.div>
         </div>
 
@@ -111,7 +112,7 @@ export default function Hero() {
             <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-[0_0_40px_rgba(0,229,255,0.15)] transition-transform duration-500 group-hover:scale-105">
               <Image
                 src="/hero-new.png"
-                alt="ScopMedia IPTV Streaming"
+                alt="VWatch IPTV Streaming"
                 width={1200}
                 height={800}
                 className="h-auto w-full max-w-full object-contain bg-[#8ea0b2]"

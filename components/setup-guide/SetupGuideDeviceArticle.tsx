@@ -1,6 +1,7 @@
 import type { SetupGuideDevice } from "@/data/setup-guides";
 import SetupGuideBreadcrumb from "@/components/setup-guide/SetupGuideBreadcrumb";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 
 type Props = {
   guide: SetupGuideDevice;
@@ -91,18 +92,18 @@ export default function SetupGuideDeviceArticle({ guide }: Props) {
 
         <footer className="flex flex-col gap-3 border-t border-white/[0.08] pt-8 sm:flex-row sm:flex-wrap">
           <a
-            href="mailto:support@scopmedia.com?subject=IPTV%20setup%20help"
+            href="mailto:support@vwatch.live?subject=IPTV%20setup%20help"
             className="inline-flex items-center justify-center rounded-full border border-border-subtle bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-accent-cyan/30 hover:text-accent-cyan"
           >
             Need help?
           </a>
-          <a
+          <OrderFormTrigger
             href={SITE_URLS.iptvSubscriptions}
-            {...externalTabProps}
+            planKey="annual"
             className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-accent-cyan/90 to-sky-600 px-5 py-2.5 text-sm font-semibold text-[#020617]"
           >
-            View IPTV subscriptions
-          </a>
+            Get IPTV Subscription
+          </OrderFormTrigger>
         </footer>
       </article>
     </>

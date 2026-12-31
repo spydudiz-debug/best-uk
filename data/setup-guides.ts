@@ -66,30 +66,30 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
     summary:
       "IPTV on Firestick: enable Unknown Sources, install via Downloader, then log in with Xtream Codes or M3U.",
     page: {
-      metaTitle: "IPTV on Firestick — Setup Guide | ScopMedia",
+      metaTitle: "IPTV on Firestick — Setup Guide | VWatch",
       metaDescription:
         "IPTV setup guide for Amazon Fire TV & Firestick: Unknown Sources, Downloader, IPTV Smarters, Xtream Codes or M3U. Step-by-step Firestick IPTV instructions.",
       intro:
-        "This IPTV setup guide covers IPTV on Firestick and Fire TV: how to install IPTV safely with Downloader, enable installs from unknown sources where needed, and complete your Xtream Codes or M3U login for ScopMedia.",
+        "This IPTV setup guide covers IPTV on Firestick and Fire TV: how to install IPTV safely with Downloader, enable installs from unknown sources where needed, and complete your Xtream Codes or M3U login for VWatch.",
       h1DeviceName: "Amazon Firestick / Fire TV",
       requirements: [
         "Amazon Fire TV Stick, Fire TV Cube, or compatible Fire OS device",
         "Stable Wi‑Fi (or Ethernet adapter where supported)",
-        "Active ScopMedia IPTV subscription with Xtream Codes API or M3U playlist details",
+        "Active VWatch IPTV subscription with Xtream Codes API or M3U playlist details",
         "Downloader app from the Amazon Appstore (for sideloading APKs)",
       ],
       steps: steps([
         [
           "Enable Unknown Sources (or per-app install permission): Settings → My Fire TV → Developer options.",
           "Install Downloader from the Amazon Appstore.",
-          "In Downloader, enter the URL provided by ScopMedia for IPTV Smarters Pro (or your chosen IPTV app) and install the APK.",
+          "In Downloader, enter the URL provided by VWatch for IPTV Smarters Pro (or your chosen IPTV app) and install the APK.",
         ],
         [
           "Open the IPTV app from Your Apps & Channels (or App Library).",
           "If prompted, allow storage or network access so the app can save profiles and load playlists.",
         ],
         [
-          "Choose Login with Xtream Codes API or Load with M3U URL — match the format ScopMedia sent you.",
+          "Choose Login with Xtream Codes API or Load with M3U URL — match the format VWatch sent you.",
           "Enter server URL, username, and password exactly (no extra spaces). For M3U, paste the full playlist link.",
         ],
         [
@@ -121,7 +121,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
     summary:
       "Install IPTV from your TV’s app store (Samsung, LG Content Store, or Google TV) and sign in with Xtream or M3U.",
     page: {
-      metaTitle: "IPTV on Smart TV (Samsung, LG, Sony) — Setup Guide | ScopMedia",
+      metaTitle: "IPTV on Smart TV (Samsung, LG, Sony) — Setup Guide | VWatch",
       metaDescription:
         "How to install IPTV on Smart TV: Samsung Tizen, LG webOS, Sony Google TV. App store install, Xtream Codes or M3U, and streaming tips.",
       intro:
@@ -130,13 +130,13 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
       requirements: [
         "Samsung (Tizen), LG (webOS), or Sony (Google TV / Android TV) with current firmware",
         "Working remote or keyboard for long URLs and passwords",
-        "ScopMedia credentials (Xtream Codes API or M3U URL)",
+        "VWatch credentials (Xtream Codes API or M3U URL)",
         "IPTV app available in your region’s store (or sideload path if supported)",
       ],
       steps: steps([
         [
           "Open your TV’s app store: Samsung App Store, LG Content Store, or Google Play on Sony/Android TVs.",
-          "Search for IPTV Smarters Pro, Smart IPTV, or the app name ScopMedia recommends.",
+          "Search for IPTV Smarters Pro, Smart IPTV, or the app name VWatch recommends.",
           "Install the IPTV app and wait for installation to finish.",
         ],
         [
@@ -153,7 +153,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
         ],
         [
           "Browse categories or EPG and start streaming.",
-          "For regional store limits, contact ScopMedia about supported apps or alternate install methods for your model.",
+          "For regional store limits, contact VWatch about supported apps or alternate install methods for your model.",
         ],
       ]),
       troubleshooting: [
@@ -174,7 +174,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
     summary:
       "Use Google Play or sideload an APK on your Android TV box, then add Xtream Codes or M3U for IPTV.",
     page: {
-      metaTitle: "IPTV on Android TV Box — Setup Guide | ScopMedia",
+      metaTitle: "IPTV on Android TV Box — Setup Guide | VWatch",
       metaDescription:
         "IPTV setup guide for Android boxes: Play Store or APK install, Xtream Codes or M3U, channel sync, and streaming tips.",
       intro:
@@ -183,12 +183,12 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
       requirements: [
         "Android TV or Android-based TV box with network access",
         "Google Play (preferred) or permission to install unknown apps for APK sideloading",
-        "ScopMedia Xtream Codes or M3U details",
+        "VWatch Xtream Codes or M3U details",
         "Optional: USB keyboard for faster text entry",
       ],
       steps: steps([
         [
-          "Prefer Google Play: search for IPTV Smarters or your ScopMedia-recommended player and install.",
+          "Prefer Google Play: search for IPTV Smarters or your VWatch-recommended player and install.",
           "If sideloading: enable Install unknown apps for your browser or file manager, then download the APK from a trusted link.",
         ],
         [
@@ -196,7 +196,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
           "Grant storage/network permissions if asked so playlists can cache correctly.",
         ],
         [
-          "Pick Xtream Codes or M3U playlist to match your ScopMedia subscription.",
+          "Pick Xtream Codes or M3U playlist to match your VWatch subscription.",
           "Enter host, username, and password — or paste the full M3U URL.",
         ],
         [
@@ -225,7 +225,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
     summary:
       "Stream IPTV on Windows with VLC or a dedicated IPTV app — M3U or Xtream Codes supported.",
     page: {
-      metaTitle: "IPTV on Windows PC — Setup Guide | ScopMedia",
+      metaTitle: "IPTV on Windows PC — Setup Guide | VWatch",
       metaDescription:
         "How to install IPTV on Windows: VLC or IPTV software, M3U and Xtream Codes, loading channels, and desktop streaming tips.",
       intro:
@@ -234,7 +234,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
       requirements: [
         "Windows 10 or 11 (64-bit recommended)",
         "VLC Media Player and/or an IPTV app that supports your credential type",
-        "ScopMedia M3U URL or Xtream Codes (username, password, server URL)",
+        "VWatch M3U URL or Xtream Codes (username, password, server URL)",
         "Stable broadband connection",
       ],
       steps: steps([
@@ -274,7 +274,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
     summary:
       "Use MYTVOnline or MYTVOnline 2 on Formuler with portal or Xtream details for pro IPTV playback.",
     page: {
-      metaTitle: "IPTV on Formuler (MYTVOnline) — Setup Guide | ScopMedia",
+      metaTitle: "IPTV on Formuler (MYTVOnline) — Setup Guide | VWatch",
       metaDescription:
         "Formuler IPTV setup with MYTVOnline: portal or Xtream Codes, credentials, loading channels, and streaming on Formuler receivers.",
       intro:
@@ -283,7 +283,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
       requirements: [
         "Formuler set-top box with MYTVOnline or MYTVOnline 2",
         "Network connection (Ethernet recommended)",
-        "Portal URL and/or MAC details, or Xtream Codes from ScopMedia",
+        "Portal URL and/or MAC details, or Xtream Codes from VWatch",
         "Remote control for portal and credential entry",
       ],
       steps: steps([
@@ -296,7 +296,7 @@ export const SETUP_GUIDES: SetupGuideDevice[] = [
         ],
         [
           "Choose Add Portal with your portal URL if your provider uses MAC-based portals, or select Xtream Codes / API.",
-          "Enter username, password, and server URL exactly as ScopMedia provided.",
+          "Enter username, password, and server URL exactly as VWatch provided.",
         ],
         [
           "Save and let the receiver fetch bouquets, channels, and VOD categories.",

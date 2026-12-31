@@ -14,13 +14,13 @@ export default function BlogContent() {
           transition={{ duration: 0.45 }}
         >
           <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
-            How to Choose the Best IPTV Subscription in 2026 with ScopMedia
+            How to Choose the Best IPTV Subscription in 2026 with VWatch
           </h2>
           <p className="mt-6 text-base leading-relaxed text-body sm:text-lg">
             The streaming landscape moves fast. In 2026, the best subscription is not
             just about channel count — it is about stream stability, transparent
             pricing, device compatibility, and support you can reach when it matters.
-            ScopMedia is built around those pillars.
+            VWatch is built around those pillars.
           </p>
           <p className="mt-5 text-base leading-relaxed text-body sm:text-lg">
             Shopping for hardware too? Read our{" "}
@@ -39,7 +39,7 @@ export default function BlogContent() {
           <p className="mt-4 text-base leading-relaxed text-body">
             Look for providers that publish realistic uptime expectations, offer trial
             periods, and explain how traffic is routed during peak hours. A premium
-            ScopMedia experience should feel consistently smooth: predictable playback,
+            VWatch experience should feel consistently smooth: predictable playback,
             clean audio, and quick recovery if a route degrades.
           </p>
 
@@ -91,7 +91,7 @@ export default function BlogContent() {
           </h3>
           <p className="mt-4 text-base leading-relaxed text-body">
             Ask for a trial, test your exact devices, and measure performance at peak
-            times — evenings and weekends. The right ScopMedia plan should feel
+            times — evenings and weekends. The right VWatch plan should feel
             effortless on day one and stay dependable all year.
           </p>
         </motion.div>

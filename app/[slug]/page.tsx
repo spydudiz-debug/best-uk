@@ -6,6 +6,12 @@ import SetupGuideShell from "@/components/setup-guide/SetupGuideShell";
 import SeoLandingPage from "@/components/seo-landing/SeoLandingPage";
 import { buildLandingContent } from "@/data/seo-landings/build-landing-copy";
 import { getAllLandingSlugs, getLandingBySlug } from "@/data/seo-landings/registry";
+import {
+  buildSourceLandingContent,
+  getSourceRankedPageBySlug,
+  getSourceRankedSingleSlugs,
+  sourceRankedMetadata,
+} from "@/data/seo-landings/source-ranked-pages";
 import { absoluteUrl } from "@/lib/site-origin";
 
 type PageProps = {
@@ -16,11 +22,13 @@ type PageProps = {
 export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  return getAllLandingSlugs().map((slug) => ({ slug }));
+  return [...new Set([...getAllLandingSlugs(), ...getSourceRankedSingleSlugs()])].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const sourcePage = getSourceRankedPageBySlug(slug);
+  if (sourcePage) return sourceRankedMetadata(sourcePage);
   const def = getLandingBySlug(slug);
   const keyword = def ? def.keyword : slugToPageKeyword(slug);
   const fullTitle = buildMetaTitle(keyword);
@@ -54,6 +62,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function KeywordLandingPage({ params }: PageProps) {
   const { slug } = await params;
+  const sourcePage = getSourceRankedPageBySlug(slug);
+  if (sourcePage) {
+    return (
+      <SetupGuideShell maxWidthClass="max-w-3xl">
+        <SeoLandingPage
+          content={buildSourceLandingContent(sourcePage)}
+          canonicalUrl={absoluteUrl(sourcePage.path)}
+          relatedLinks={sourcePage.related}
+          article={sourcePage.article}
+        />
+      </SetupGuideShell>
+    );
+  }
   const def = getLandingBySlug(slug);
   if (!def) {
     notFound();

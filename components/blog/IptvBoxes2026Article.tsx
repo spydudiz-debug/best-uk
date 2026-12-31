@@ -3,7 +3,8 @@ import { IPTV_BOXES_FAQ, IPTV_BOX_REVIEWS } from "@/data/blog-iptv-boxes-2026";
 import BlogContentImage from "@/components/blog/BlogContentImage";
 import BlogSubscriptionCta from "@/components/blog/BlogSubscriptionCta";
 import { IPTV_BLOG_HERO, getSectionImageById } from "@/lib/iptv-blog-images";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 
 function ProsCons({
   pros,
@@ -380,13 +381,13 @@ export default function IptvBoxes2026Article() {
           and get started in minutes.
         </p>
         <div className="mt-8 flex justify-center">
-          <a
+          <OrderFormTrigger
             href={SITE_URLS.iptvSubscriptions}
-            {...externalTabProps}
+            planKey="annual"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-cta px-10 py-3.5 text-sm font-semibold text-[#020617] shadow-glow ring-1 ring-white/10 transition hover:brightness-110"
           >
-            Get IPTV Now
-          </a>
+            Get IPTV Subscription
+          </OrderFormTrigger>
         </div>
       </section>
     </article>

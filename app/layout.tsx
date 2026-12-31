@@ -7,6 +7,7 @@ import {
 } from "@/lib/site-meta-title";
 import { DEFAULT_SITE_DESCRIPTION } from "@/lib/seo-defaults";
 import { getSiteUrl } from "@/lib/site-origin";
+import { OrderFormProvider } from "@/components/order-form/OrderFormProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,6 +17,7 @@ const inter = Inter({
 });
 
 const homeTitle = buildMetaTitle(HOME_PAGE_META_KEYWORD);
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -29,13 +31,11 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
-  verification: {
-    google: "ADD_CODE_HERE",
-  },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
   openGraph: {
     type: "website",
     locale: "en_GB",
-    siteName: "ScopMedia",
+    siteName: "VWatch",
     title: homeTitle,
     description: DEFAULT_SITE_DESCRIPTION,
     url: "/",
@@ -58,7 +58,7 @@ export default function RootLayout({
         className={`${inter.variable} font-sans antialiased text-body bg-page-gradient min-h-screen`}
       >
         <GlobalJsonLd />
-        {children}
+        <OrderFormProvider>{children}</OrderFormProvider>
       </body>
     </html>
   );

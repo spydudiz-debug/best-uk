@@ -1,13 +1,18 @@
 import type { LandingBuiltContent } from "@/data/seo-landings/types";
-import { SITE_URLS, externalTabProps } from "@/lib/site-urls";
+import { SITE_URLS } from "@/lib/site-urls";
+import { absoluteUrl } from "@/lib/site-origin";
+import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
+import Link from "next/link";
 
 type Props = {
   content: LandingBuiltContent;
   /** Absolute canonical URL for this landing (JSON-LD + consistency). */
   canonicalUrl: string;
+  relatedLinks?: { href: string; label: string }[];
+  article?: boolean;
 };
 
-export default function SeoLandingPage({ content, canonicalUrl }: Props) {
+export default function SeoLandingPage({ content, canonicalUrl, relatedLinks = [], article = false }: Props) {
   const faqMainEntity = content.faq.map((item) => ({
     "@type": "Question",
     name: item.q,
@@ -26,7 +31,7 @@ export default function SeoLandingPage({ content, canonicalUrl }: Props) {
         name: content.h1,
         description: content.metaDescription,
         url: canonicalUrl,
-        isPartOf: { "@type": "WebSite", name: "ScopMedia" },
+        isPartOf: { "@type": "WebSite", name: "VWatch" },
       },
       {
         "@type": "Service",
@@ -36,7 +41,7 @@ export default function SeoLandingPage({ content, canonicalUrl }: Props) {
         url: canonicalUrl,
         provider: {
           "@type": "Organization",
-          name: "ScopMedia",
+          name: "VWatch",
         },
         areaServed: {
           "@type": "Country",
@@ -48,6 +53,13 @@ export default function SeoLandingPage({ content, canonicalUrl }: Props) {
         url: canonicalUrl,
         mainEntity: faqMainEntity,
       },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: content.h1, item: canonicalUrl },
+        ],
+      },
     ],
   };
 
@@ -58,9 +70,17 @@ export default function SeoLandingPage({ content, canonicalUrl }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
       />
 
-      <article itemScope itemType="https://schema.org/WebPage">
+      <article itemScope itemType={article ? "https://schema.org/Article" : "https://schema.org/WebPage"}>
         <meta itemProp="name" content={content.h1} />
         <meta itemProp="description" content={content.metaDescription} />
+
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-body-muted">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li><Link href="/" className="transition hover:text-accent-cyan">Home</Link></li>
+            <li aria-hidden className="text-white/25">/</li>
+            <li className="font-medium text-white/90">{content.h1}</li>
+          </ol>
+        </nav>
 
         <header className="border-b border-white/[0.06] pb-10">
           <h1 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl md:text-[2.1rem]">
@@ -105,6 +125,26 @@ export default function SeoLandingPage({ content, canonicalUrl }: Props) {
           </div>
         </section>
 
+        {relatedLinks.length > 0 && (
+          <section className="mt-14 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 sm:p-8" aria-labelledby="related-heading">
+            <h2 id="related-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Continue with a related guide
+            </h2>
+            <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+              {relatedLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="block rounded-xl border border-white/[0.08] bg-slate-950/40 px-4 py-3 text-sm font-semibold text-accent-cyan transition hover:border-accent-cyan/40 hover:bg-white/[0.05]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mt-14" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
             FAQ
@@ -134,27 +174,27 @@ export default function SeoLandingPage({ content, canonicalUrl }: Props) {
           aria-labelledby="cta-heading"
         >
           <h2 id="cta-heading" className="text-2xl font-bold text-white sm:text-3xl">
-            Start with ScopMedia
+            Start with VWatch
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-body">
             Try the service on your own devices, then pick a plan that matches your screens. Transparent renewals,
             UK-friendly support, and straightforward setup.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a
+            <OrderFormTrigger
               href={SITE_URLS.iptvSubscriptions}
-              {...externalTabProps}
+              planKey="annual"
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-cta px-8 py-3.5 text-sm font-semibold text-[#020617] shadow-glow ring-1 ring-white/10 transition hover:brightness-110"
             >
-              View IPTV subscriptions
-            </a>
-            <a
+              Get IPTV Subscription
+            </OrderFormTrigger>
+            <OrderFormTrigger
               href={SITE_URLS.freeTrial}
-              {...externalTabProps}
+              planKey="trial"
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/20 bg-white/[0.06] px-8 py-3.5 text-sm font-semibold text-white transition hover:border-accent-cyan/40 hover:bg-white/[0.09]"
             >
-              Get free trial
-            </a>
+              Get IPTV Free Trial
+            </OrderFormTrigger>
           </div>
         </section>
       </article>
