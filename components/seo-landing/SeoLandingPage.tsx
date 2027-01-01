@@ -26,9 +26,23 @@ export default function SeoLandingPage({ content, canonicalUrl, relatedLinks = [
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
+        "@type": article ? "BlogPosting" : "WebPage",
         "@id": `${canonicalUrl}#webpage`,
-        name: content.h1,
+        ...(article
+          ? {
+              headline: content.h1,
+              articleSection: content.keyword,
+              keywords: [content.keyword, content.h1].join(", "),
+              author: { "@type": "Organization", name: "VWatch Editorial Team" },
+              publisher: { "@type": "Organization", name: "VWatch" },
+              mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+              articleBody: [
+                content.shortAnswer,
+                ...content.introParagraphs.slice(1),
+                ...content.useCaseParagraphs,
+              ].join("\n\n"),
+            }
+          : { name: content.h1 }),
         description: content.metaDescription,
         url: canonicalUrl,
         isPartOf: { "@type": "WebSite", name: "VWatch" },
@@ -89,11 +103,21 @@ export default function SeoLandingPage({ content, canonicalUrl, relatedLinks = [
           <p className="mt-3 text-sm text-body-muted">Commercial guide · updated for 2026</p>
         </header>
 
+        <section
+          className="mt-10 rounded-2xl border border-accent-cyan/20 bg-accent-cyan/[0.05] p-6 text-base leading-relaxed text-body sm:p-8"
+          aria-labelledby="quick-answer-heading"
+        >
+          <h2 id="quick-answer-heading" className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Quick answer
+          </h2>
+          <p className="mt-3">{content.shortAnswer}</p>
+        </section>
+
         <section className="mt-10 space-y-5 text-base leading-relaxed text-body" aria-labelledby="intro-heading">
           <h2 id="intro-heading" className="sr-only">
             Introduction
           </h2>
-          {content.introParagraphs.map((p, i) => (
+          {content.introParagraphs.slice(1).map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </section>

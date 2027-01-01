@@ -29,6 +29,7 @@ export type LandingBuiltContent = {
   metaTitle: string;
   metaDescription: string;
   h1: string;
+  shortAnswer: string;
   introParagraphs: string[];
   featureItems: { title: string; body: string }[];
   useCaseParagraphs: string[];

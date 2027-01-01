@@ -208,6 +208,7 @@ export function buildLandingContent(def: LandingDefinition): LandingBuiltContent
     metaTitle,
     metaDescription,
     h1: def.keyword,
+    shortAnswer: introParagraphs[0]!,
     introParagraphs,
     featureItems: featureList,
     useCaseParagraphs,
