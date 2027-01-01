@@ -13,6 +13,7 @@ import {
   sourceRankedMetadata,
 } from "@/data/seo-landings/source-ranked-pages";
 import { absoluteUrl } from "@/lib/site-origin";
+import { getSeoLandingImage } from "@/lib/seo-landing-images";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -71,6 +72,7 @@ export default async function KeywordLandingPage({ params }: PageProps) {
           canonicalUrl={absoluteUrl(sourcePage.path)}
           relatedLinks={sourcePage.related}
           article={sourcePage.article}
+          heroImage={getSeoLandingImage(sourcePage.cluster, sourcePage.h1)}
         />
       </SetupGuideShell>
     );

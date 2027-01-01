@@ -3,6 +3,8 @@ import { SITE_URLS } from "@/lib/site-urls";
 import { absoluteUrl } from "@/lib/site-origin";
 import OrderFormTrigger from "@/components/order-form/OrderFormTrigger";
 import Link from "next/link";
+import Image from "next/image";
+import type { SeoLandingImage } from "@/lib/seo-landing-images";
 
 type Props = {
   content: LandingBuiltContent;
@@ -10,9 +12,16 @@ type Props = {
   canonicalUrl: string;
   relatedLinks?: { href: string; label: string }[];
   article?: boolean;
+  heroImage?: SeoLandingImage;
 };
 
-export default function SeoLandingPage({ content, canonicalUrl, relatedLinks = [], article = false }: Props) {
+export default function SeoLandingPage({
+  content,
+  canonicalUrl,
+  relatedLinks = [],
+  article = false,
+  heroImage,
+}: Props) {
   const faqMainEntity = content.faq.map((item) => ({
     "@type": "Question",
     name: item.q,
@@ -43,6 +52,7 @@ export default function SeoLandingPage({ content, canonicalUrl, relatedLinks = [
               ].join("\n\n"),
             }
           : { name: content.h1 }),
+        ...(heroImage ? { image: absoluteUrl(heroImage.src) } : {}),
         description: content.metaDescription,
         url: canonicalUrl,
         isPartOf: { "@type": "WebSite", name: "VWatch" },
@@ -102,6 +112,22 @@ export default function SeoLandingPage({ content, canonicalUrl, relatedLinks = [
           </h1>
           <p className="mt-3 text-sm text-body-muted">Commercial guide · updated for 2026</p>
         </header>
+
+        {heroImage && (
+          <figure className="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03]">
+            <Image
+              src={heroImage.src}
+              alt={heroImage.alt}
+              width={1672}
+              height={941}
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="h-auto w-full"
+            />
+            <figcaption className="px-4 py-3 text-xs text-body-muted sm:px-5">
+              {content.h1} visual guide
+            </figcaption>
+          </figure>
+        )}
 
         <section
           className="mt-10 rounded-2xl border border-accent-cyan/20 bg-accent-cyan/[0.05] p-6 text-base leading-relaxed text-body sm:p-8"

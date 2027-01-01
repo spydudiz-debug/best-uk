@@ -9,6 +9,7 @@ import {
   SOURCE_RANKED_PAGES,
 } from "@/data/seo-landings/source-ranked-pages";
 import { absoluteUrl } from "@/lib/site-origin";
+import { getSeoLandingImage } from "@/lib/seo-landing-images";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -35,6 +36,7 @@ export default async function RankedSetupDetailPage({ params }: PageProps) {
         content={buildSourceLandingContent(page)}
         canonicalUrl={absoluteUrl(page.path)}
         relatedLinks={page.related}
+        heroImage={getSeoLandingImage(page.cluster, page.h1)}
       />
     </SetupGuideShell>
   );

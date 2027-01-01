@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { LandingCluster, LandingDefinition } from "./types";
 import { buildLandingContent } from "./build-landing-copy";
 import { absoluteUrl } from "@/lib/site-origin";
+import { getSeoLandingImage } from "@/lib/seo-landing-images";
 
 export type SourceRankedPage = {
   path: string;
@@ -345,6 +346,7 @@ export function buildSourceLandingContent(page: SourceRankedPage) {
 
 export function sourceRankedMetadata(page: SourceRankedPage): Metadata {
   const canonical = absoluteUrl(page.path);
+  const image = getSeoLandingImage(page.cluster, page.h1);
   return {
     title: page.title,
     description: page.description,
@@ -356,11 +358,13 @@ export function sourceRankedMetadata(page: SourceRankedPage): Metadata {
       type: page.article ? "article" : "website",
       url: canonical,
       siteName: "VWatch",
+      images: [{ url: absoluteUrl(image.src), alt: image.alt }],
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
+      images: [absoluteUrl(image.src)],
     },
   };
 }
