@@ -36,7 +36,7 @@ export default async function RankedSetupDetailPage({ params }: PageProps) {
         content={buildSourceLandingContent(page)}
         canonicalUrl={absoluteUrl(page.path)}
         relatedLinks={page.related}
-        heroImage={getSeoLandingImage(page.cluster, page.h1)}
+        heroImage={getSeoLandingImage(page.cluster, page.h1, page.keyword)}
       />
     </SetupGuideShell>
   );

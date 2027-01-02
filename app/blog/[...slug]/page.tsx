@@ -62,7 +62,7 @@ export default async function BlogPage({ params }: PageProps) {
           canonicalUrl={absoluteUrl(sourcePage.path)}
           relatedLinks={sourcePage.related}
           article
-          heroImage={getSeoLandingImage(sourcePage.cluster, sourcePage.h1)}
+          heroImage={getSeoLandingImage(sourcePage.cluster, sourcePage.h1, sourcePage.keyword)}
         />
       </SetupGuideShell>
     );

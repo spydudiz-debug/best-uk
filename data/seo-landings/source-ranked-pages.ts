@@ -346,7 +346,7 @@ export function buildSourceLandingContent(page: SourceRankedPage) {
 
 export function sourceRankedMetadata(page: SourceRankedPage): Metadata {
   const canonical = absoluteUrl(page.path);
-  const image = getSeoLandingImage(page.cluster, page.h1);
+  const image = getSeoLandingImage(page.cluster, page.h1, page.keyword);
   return {
     title: page.title,
     description: page.description,
